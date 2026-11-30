@@ -3,557 +3,493 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>🌱 شبیه‌ساز زندگی</title>
+<title>💼 زندگی آزاد</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg1: #0f0c29; --bg2: #302b63; --bg3: #24243e;
-  --text: #f5f5f7; --muted: #9ca3af;
-  --card: rgba(255,255,255,0.06);
-  --accent: #a78bfa; --accent2: #f472b6;
+  --bg1: #0b1026; --bg2: #1a1f3a; --bg3: #2d1b4e;
+  --text: #f5f5f7; --muted: #94a3b8;
+  --card: rgba(255,255,255,0.05);
+  --accent: #60a5fa; --accent2: #a78bfa; --gold: #fbbf24;
   --green: #4ade80; --red: #f87171;
 }
 html, body {
-  height: 100%;
-  font-family: 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+  min-height: 100%; font-family: Tahoma, 'Segoe UI', system-ui, sans-serif;
   background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
-  background-attachment: fixed;
-  color: var(--text);
+  background-attachment: fixed; color: var(--text); padding-bottom: 80px;
 }
-body {
-  display: flex; align-items: center; justify-content: center;
-  min-height: 100vh; padding: 16px;
+#app { max-width: 520px; margin: 0 auto; padding: 16px; }
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--card); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 18px;
+  padding: 14px 18px; margin-bottom: 14px; position: sticky; top: 10px; z-index: 10;
 }
-#app { width: 100%; max-width: 480px; }
-.screen { animation: fadeIn 0.4s ease; }
-.hidden { display: none !important; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.logo {
-  font-size: 64px; text-align: center; margin-bottom: 12px;
-  animation: bounce 2s ease-in-out infinite;
-}
-@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-h1 {
-  text-align: center; font-size: 26px; font-weight: 800;
+.brand { font-size: 18px; font-weight: 800;
   background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; margin-bottom: 6px;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.money-badge {
+  background: linear-gradient(135deg,#fbbf24,#f59e0b);
+  color: #1a1a1a; padding: 6px 12px; border-radius: 10px;
+  font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 6px;
 }
-.sub { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 24px; }
 .card {
   background: var(--card); backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 20px; padding: 20px; margin-bottom: 16px;
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 18px;
+  padding: 18px; margin-bottom: 14px;
 }
-label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
-input {
-  width: 100%; padding: 14px 16px;
-  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 12px; color: var(--text); font-size: 16px;
-  font-family: inherit; margin-bottom: 12px; outline: none;
-  transition: border 0.2s;
+h3 { font-size: 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.muted { color: var(--muted); font-size: 12px; }
+.row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.row:last-child { margin-bottom: 0; }
+.btn {
+  padding: 10px 16px; border: none; border-radius: 10px;
+  font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: all 0.15s; background: linear-gradient(135deg,var(--accent),var(--accent2));
+  color: white;
 }
-input:focus { border-color: var(--accent); }
-button {
-  width: 100%; padding: 14px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  border: none; border-radius: 12px; color: white;
-  font-size: 16px; font-weight: 700; font-family: inherit;
-  cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
-}
-button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(167,139,250,0.4); }
-button:active { transform: translateY(0); }
-.hint { text-align: center; color: var(--muted); font-size: 12px; margin-top: 16px; line-height: 1.6; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(96,165,250,0.4); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn.green { background: linear-gradient(135deg,#4ade80,#22c55e); }
+.btn.red { background: linear-gradient(135deg,#f87171,#ef4444); }
+.btn.gold { background: linear-gradient(135deg,#fbbf24,#f59e0b); color:#1a1a1a; }
+.btn.ghost { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+.btn.small { padding: 6px 12px; font-size: 11px; }
 
-.topbar {
-  display: flex; align-items: center; gap: 12px;
-  background: var(--card); border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 16px; padding: 12px 16px; margin-bottom: 12px;
+.job-card {
+  background: rgba(0,0,0,0.25); border-radius: 12px;
+  padding: 12px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.05);
 }
-.character {
-  font-size: 40px; width: 56px; height: 56px;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(167,139,250,0.15); border-radius: 14px;
-}
-.info { flex: 1; }
-.name { font-size: 16px; font-weight: 700; }
-.age { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.job-card.locked { opacity: 0.5; }
+.job-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.job-meta { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.job-actions { display: flex; gap: 8px; }
 
-.stats { margin-bottom: 12px; }
-.stat { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
-.stat-label { width: 80px; color: var(--muted); font-size: 12px; }
-.stat-bar { flex: 1; height: 8px; background: rgba(0,0,0,0.3); border-radius: 4px; overflow: hidden; }
-.stat-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
-.stat-fill.health { background: linear-gradient(90deg,#4ade80,#22c55e); }
-.stat-fill.happiness { background: linear-gradient(90deg,#fbbf24,#f59e0b); }
-.stat-fill.education { background: linear-gradient(90deg,#60a5fa,#3b82f6); }
-.stat-fill.career { background: linear-gradient(90deg,#f472b6,#ec4899); }
-.stat-value { min-width: 40px; text-align: left; font-weight: 700; font-size: 12px; }
+.tab-bar {
+  display: flex; gap: 6px; margin-bottom: 14px;
+  overflow-x: auto; padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; padding: 10px 16px; border-radius: 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+  color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: all 0.15s; font-family: inherit; white-space: nowrap;
+}
+.tab.active {
+  background: linear-gradient(135deg,var(--accent),var(--accent2));
+  color: white; border-color: transparent;
+}
+.tab-content { display: none; animation: fade 0.3s ease; }
+.tab-content.active { display: block; }
+@keyframes fade { from { opacity:0; transform: translateY(8px);} to { opacity:1; transform:translateY(0);} }
 
-.event {
-  background: var(--card); border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 20px; padding: 20px;
+.bank-display {
+  text-align: center; padding: 20px;
+  background: linear-gradient(135deg, rgba(96,165,250,0.15), rgba(167,139,250,0.15));
+  border-radius: 16px; margin-bottom: 14px;
+  border: 1px solid rgba(96,165,250,0.2);
 }
-@keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.event h3 { font-size: 18px; margin-bottom: 10px; color: var(--accent); }
-.event p { font-size: 14px; line-height: 1.7; color: #d1d5db; margin-bottom: 16px; }
-.choices { display: flex; flex-direction: column; gap: 8px; }
-.choice-btn {
-  width: 100%; padding: 14px 16px;
-  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 12px; color: var(--text); font-size: 14px;
-  font-family: inherit; text-align: right; cursor: pointer;
-  transition: all 0.15s; font-weight: 500;
+.bank-amount { font-size: 28px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+.bank-rate { font-size: 12px; color: var(--green); }
+.input-row { display: flex; gap: 8px; margin-bottom: 10px; }
+input[type=number] {
+  flex: 1; padding: 12px; background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
+  color: var(--text); font-family: inherit; font-size: 14px; outline: none;
 }
-.choice-btn:hover {
-  background: rgba(167,139,250,0.2); border-color: var(--accent);
-  transform: translateX(-4px);
-}
-.result {
-  margin-top: 12px; padding: 14px;
-  background: rgba(74,222,128,0.1);
-  border-right: 3px solid var(--green); border-radius: 8px;
-  font-size: 14px; line-height: 1.7; animation: fadeIn 0.4s ease;
-}
-.deltas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.delta { font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: 600; }
-.delta.pos { background: rgba(74,222,128,0.2); color: var(--green); }
-.delta.neg { background: rgba(248,113,113,0.2); color: var(--red); }
-.continue { margin-top: 16px; background: linear-gradient(135deg,#4ade80,#22c55e); }
-.continue:hover { box-shadow: 0 8px 24px rgba(74,222,128,0.4); }
+input[type=number]:focus { border-color: var(--accent); }
 
-.summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.summary-item { background: rgba(0,0,0,0.2); padding: 12px; border-radius: 10px; text-align: center; }
-.summary-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-.summary-value { font-size: 16px; font-weight: 800; }
-#restartBtn { margin-top: 8px; }
+.stock-item {
+  background: rgba(0,0,0,0.25); border-radius: 12px; padding: 12px;
+  margin-bottom: 10px;
+}
+.stock-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.stock-name { font-weight: 700; font-size: 14px; }
+.stock-price { font-weight: 700; font-size: 14px; }
+.stock-price.up { color: var(--green); }
+.stock-price.down { color: var(--red); }
+.stock-owned { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+
+.asset-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px; background: rgba(0,0,0,0.2); border-radius: 12px;
+  margin-bottom: 10px;
+}
+.asset-info { flex: 1; }
+.asset-name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+.asset-meta { font-size: 11px; color: var(--muted); }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.9); color: white;
+  padding: 12px 20px; border-radius: 12px;
+  font-size: 14px; font-weight: 600;
+  border: 1px solid rgba(96,165,250,0.4);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  z-index: 999; animation: toastIn 0.3s ease;
+  max-width: 90%;
+}
+@keyframes toastIn { from { opacity:0; transform: translate(-50%,20px);} to {opacity:1; transform: translate(-50%,0);} }
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="screen" id="screen-start">
-    <div class="logo">🌱</div>
-    <h1>شبیه‌ساز زندگی</h1>
-    <p class="sub">یک زندگی از نو بساز</p>
-    <div class="card">
-      <label>اسمت چیه؟</label>
-      <input id="nameInput" type="text" placeholder="مثلاً آرش" maxlength="20" autocomplete="off">
-      <button id="startBtn">شروع زندگی →</button>
-    </div>
-    <p class="hint">هر سال یک اتفاق می‌افته. تصمیم‌هات<br>سلامتی، شادی، پول و آینده‌ت رو می‌سازن.</p>
+  <header>
+    <div class="brand">💼 زندگی آزاد</div>
+    <div class="money-badge">💰 <span id="headerMoney">۰</span></div>
+  </header>
+
+  <div class="tab-bar">
+    <button class="tab active" data-tab="work">💼 کار</button>
+    <button class="tab" data-tab="bank">🏦 بانک</button>
+    <button class="tab" data-tab="stocks">📈 بورس</button>
+    <button class="tab" data-tab="assets">🏠 دارایی</button>
   </div>
 
-  <div class="screen hidden" id="screen-game">
-    <div class="topbar">
-      <div class="character" id="character">👶</div>
-      <div class="info">
-        <div class="name" id="playerName">—</div>
-        <div class="age" id="ageText">۰ ساله</div>
+  <!-- کار -->
+  <div class="tab-content active" id="tab-work">
+    <div class="card">
+      <h3>💼 شغل فعلی</h3>
+      <div id="currentJob"></div>
+    </div>
+    <div class="card">
+      <h3>📋 لیست شغل‌ها</h3>
+      <div id="jobsList"></div>
+    </div>
+  </div>
+
+  <!-- بانک -->
+  <div class="tab-content" id="tab-bank">
+    <div class="card">
+      <div class="bank-display">
+        <div class="bank-amount" id="bankAmount">۰</div>
+        <div class="bank-rate" id="bankRate">سود: ۰٪ سالانه</div>
+      </div>
+      <div class="input-row">
+        <input type="number" id="bankInput" placeholder="مبلغ (تومان)" min="1">
+      </div>
+      <div class="row">
+        <button class="btn green" id="depositBtn">📥 واریز</button>
+        <button class="btn red" id="withdrawBtn">📤 برداشت</button>
       </div>
     </div>
-    <div class="stats" id="stats"></div>
-    <div class="event" id="eventCard">
-      <h3 id="eventTitle"></h3>
-      <p id="eventText"></p>
-      <div class="choices" id="choices"></div>
-      <div class="result hidden" id="result"></div>
-      <div class="deltas" id="deltas"></div>
-      <button class="continue hidden" id="continueBtn">ادامه →</button>
+    <div class="card">
+      <h3>📊 وضعیت بانک</h3>
+      <div class="row"><span class="muted">موجودی کیف</span><span id="walletText">۰</span></div>
+      <div class="row"><span class="muted">موجودی بانک</span><span id="bankText">۰</span></div>
+      <div class="row"><span class="muted">کل سرمایه</span><span id="totalText">۰</span></div>
     </div>
   </div>
 
-  <div class="screen hidden" id="screen-end">
-    <div class="logo" id="endEmoji">🏁</div>
-    <h1 id="endTitle">پایان زندگی</h1>
-    <p class="sub" id="endSub"></p>
-    <div class="card"><div class="summary" id="summary"></div></div>
-    <button id="restartBtn">🔄 زندگی جدید</button>
+  <!-- بورس -->
+  <div class="tab-content" id="tab-stocks">
+    <div class="card">
+      <h3>📈 بازار بورس</h3>
+      <p class="muted" style="margin-bottom:12px">قیمت‌ها هر ۳ ثانیه تغییر می‌کنن. در پایین بخر، بالا بفروش.</p>
+      <div id="stocksList"></div>
+    </div>
+  </div>
+
+  <!-- دارایی -->
+  <div class="tab-content" id="tab-assets">
+    <div class="card">
+      <h3>🏠 دارایی‌ها</h3>
+      <p class="muted" style="margin-bottom:12px">دارایی‌های خریداری‌شده درآمد اجاره‌ای دارند.</p>
+      <div id="assetsList"></div>
+    </div>
   </div>
 </div>
 
 <script>
-const $ = (id) => document.getElementById(id);
-const PERSIAN_NUMS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
-const toFa = (n) => String(n).replace(/\d/g, d => PERSIAN_NUMS[+d]);
-const STATS = ['money','health','happiness','education','career'];
-const clamp = (v,min=0,max=100) => Math.max(min, Math.min(max, v));
-const rand = (n) => Math.floor(Math.random()*n);
-const pick = (a) => a[rand(a.length)];
+const $ = id => document.getElementById(id);
+const FA = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+const toFa = n => String(Math.round(n)).replace(/\d/g, d => FA[+d]);
+const fmt = n => toFa(n).replace(/\B(?=(\d{3})+(?!\d))/g, '،');
+const save = () => localStorage.setItem('freeLifeSave', JSON.stringify(state));
+const load = () => { try { return JSON.parse(localStorage.getItem('freeLifeSave')); } catch(e) { return null; } };
 
-// ---------------- Events ----------------
-const EVENTS = [
-  { minAge:0, maxAge:0, weight:10, title:'🎉 به دنیا آمدی!',
-    text:'چشمات رو باز می‌کنی. دنیا پر از نور و صداست. توی آغوش مامانی.',
-    choices:[{ label:'👶 شروع زندگی', apply:(s)=>{ s.happiness+=5; return 'زندگی‌ات آغاز شد. خانواده خوشحالن.'; } }] },
+// ---------------- game state ----------------
+let state = {
+  money: 1000,
+  bank: 0,
+  bankRatePerSec: 0.001,
+  currentJob: null,
+  experience: { cashier:0, waiter:0, dev:0, designer:0, manager:0 },
+  stocks: [
+    { id:'bale', name:'بله', price:1000, owned:0, trend:1 },
+    { id:'iran', name:'خودرو', price:500, owned:0, trend:1 },
+    { id:'tech', name:'فناوری', price:2000, owned:0, trend:1 },
+  ],
+  assets: [], // { id, name, income, price, owned }
+  lastTick: Date.now(),
+};
 
-  { minAge:1, maxAge:3, weight:2, title:'🚼 اولین قدم‌ها',
-    text:'داری یاد می‌گیری راه بری. تعادلت رو از دست می‌دی...',
-    choices:[
-      { label:'بلند شو و دوباره تلاش کن', apply:(s)=>{ s.health+=3; s.happiness+=3; return 'بالاخره راه رفتی! مامان و بابا ذوق کردن.'; } },
-      { label:'بنشین و گریه کن', apply:(s)=>{ s.happiness-=2; return 'مامانت بغلت کرد. هنوز زوده.'; } } ] },
-
-  { minAge:3, maxAge:5, weight:2, title:'🎨 استعداد کودکی',
-    text:'یه علاقه‌ای داری. چی دوست داری؟',
-    choices:[
-      { label:'📚 کتاب و قصه', apply:(s)=>{ s.education+=6; s.happiness+=3; return 'عاشق کتاب شدی. مامانت هر شب برات قصه می‌خونه.'; } },
-      { label:'⚽ بازی و ورزش', apply:(s)=>{ s.health+=6; s.happiness+=4; return 'پر انرژی و شیطون شدی.'; } },
-      { label:'🎵 موسیقی و هنر', apply:(s)=>{ s.happiness+=6; s.education+=2; return 'با آهنگ‌ها زندگی می‌کنی.'; } } ] },
-
-  { minAge:6, maxAge:7, weight:3, title:'🏫 اولین روز مدرسه',
-    text:'کیفت سنگینه. دلت شور می‌زنه. وارد کلاس می‌شی...',
-    choices:[
-      { label:'با بچه‌ها دوست می‌شم', apply:(s)=>{ s.happiness+=6; s.education+=2; return 'کلی دوست پیدا کردی.'; } },
-      { label:'ساکت گوشه می‌نشینم', apply:(s)=>{ s.happiness-=3; s.education+=3; return 'تنها موندی ولی درس‌ها رو خوب فهمیدی.'; } } ] },
-
-  { minAge:8, maxAge:11, weight:2, title:'📝 امتحان مهم',
-    text:'فردا امتحان ریاضیه. خیلی هم مهمه.',
-    choices:[
-      { label:'شب تا صبح درس می‌خونم', apply:(s)=>{ s.education+=7; s.health-=4; s.happiness-=3; return 'نمره خوب گرفتی ولی خسته‌ای.'; } },
-      { label:'با دوستام بازی می‌کنم', apply:(s)=>{ s.education-=2; s.happiness+=6; return 'خوش گذشت ولی نمره‌ت افتضاح شد.'; } },
-      { label:'متوسط پیش می‌رم', apply:(s)=>{ s.education+=2; s.happiness+=1; return 'هم درس، هم بازی. تعادل خوبی بود.'; } } ] },
-
-  { minAge:10, maxAge:13, weight:2, title:'🛹 سرگرمی جدید',
-    text:'یه چیز جدید می‌خوای امتحان کنی.',
-    choices:[
-      { label:'🛹 اسکیت‌بورد بگیر', apply:(s)=>{ s.money-=30; s.happiness+=8; s.health+=2; return 'کلی زمین خوردی ولی حالا حرفه‌ای شدی.'; } },
-      { label:'📖 عضو کتابخانه شو', apply:(s)=>{ s.education+=5; s.happiness+=4; return 'دنیای جدیدی از کتاب‌ها کشف کردی.'; } },
-      { label:'💻 با کامپیوتر آشنا شو', apply:(s)=>{ s.education+=4; s.happiness+=3; return 'با اینترنت و بازی‌های کامپیوتری آشنا شدی.'; } } ] },
-
-  { minAge:13, maxAge:15, weight:3, title:'💘 اولین عشق',
-    text:'دلت برای یکی می‌تپه. چه کار می‌کنی؟',
-    choices:[
-      { label:'بهش می‌گم', apply:(s)=>{
-        const ok = Math.random()<0.5;
-        if (ok) { s.happiness+=15; return 'قبول کرد! خوشحال‌ترین آدم دنیایی.'; }
-        s.happiness-=8; return 'ردت کرد. دلت شکست ولی تجربه شد.';
-      } },
-      { label:'سکوت می‌کنم', apply:(s)=>{ s.happiness-=3; return 'همیشه توی دلت موند. افسوس.'; } },
-      { label:'تمرکز می‌کنم روی درس', apply:(s)=>{ s.education+=6; s.happiness-=2; return 'درس خوندی و فراموشش کردی.'; } } ] },
-
-  { minAge:15, maxAge:17, weight:3, title:'🚬 پیشنهاد خطرناک',
-    text:'یه سری از دوستات بهت سیگار/مشروب تعارف می‌کنن.',
-    choices:[
-      { label:'قبول می‌کنم', apply:(s)=>{ s.health-=10; s.happiness+=4; return 'فقط برای این که «باحال» باشی. بعداً پشیمون می‌شی.'; } },
-      { label:'نه، ممنون', apply:(s)=>{ s.health+=3; s.happiness-=2; return 'کمی مسخره‌ات کردن ولی سالم موندی.'; } },
-      { label:'بحث می‌کنم و دوری می‌کنم', apply:(s)=>{ s.happiness-=4; s.education+=3; return 'دوستات کم شدن ولی خودت موندی.'; } } ] },
-
-  { minAge:16, maxAge:18, weight:2, title:'💼 اولین کار پاره‌وقت',
-    text:'فرصتی پیش اومد که کار پاره‌وقت کنی. قبول می‌کنی؟',
-    choices:[
-      { label:'آره، پول درمیارم', apply:(s)=>{ s.money+=80; s.career+=3; s.happiness-=3; return 'کار سخت بود ولی پول خودت رو درآوردی.'; } },
-      { label:'نه، درس مهم‌تره', apply:(s)=>{ s.education+=5; return 'تمرکزت روی درس بود.'; } } ] },
-
-  { minAge:18, maxAge:19, weight:10, title:'🎓 بعد از دبیرستان',
-    text:'دیپلم گرفتی. حالا چی؟',
-    choices:[
-      { label:'📚 دانشگاه برم', apply:(s)=>{ s.education+=25; s.money-=100; s.happiness+=8; s.career+=5; return 'وارد دانشگاه شدی. مسیر جدیدی شروع شد.'; } },
-      { label:'💼 مستقیم کار کنم', apply:(s)=>{ s.career+=15; s.money+=150; s.happiness-=3; return 'وارد بازار کار شدی. زودتر پول درمیاری.'; } },
-      { label:'🎨 دنبال علاقه‌ام برم', apply:(s)=>{ s.happiness+=15; s.education+=5; s.career+=8; return 'موسیقی/هنر رو دنبال کردی. سخت ولی شیرین.'; } } ] },
-
-  { minAge:19, maxAge:22, weight:4, condition:(s)=>s.career>0||s.education>20,
-    title:'🎯 فرصت شغلی', text:'یه شرکت خوب داره استخدام می‌کنه.',
-    choices:[
-      { label:'درخواست بدم', apply:(s)=>{
-        const ok = Math.random() < 0.5 + s.education/200;
-        if (ok) { s.career+=20; s.money+=200; s.happiness+=10; return 'قبول شدی! حقوق خوبی داری.'; }
-        s.happiness-=8; return 'رد شدی. تجربه شد برای بعد.';
-      } },
-      { label:'فعلاً نه', apply:(s)=>{ s.happiness+=2; return 'فعلاً بی‌خیال شدی.'; } } ] },
-
-  { minAge:21, maxAge:24, weight:3, title:'🏃 سبک زندگی',
-    text:'چطور می‌خوای زندگی کنی؟',
-    choices:[
-      { label:'ورزش و تغذیه سالم', apply:(s)=>{ s.health+=10; s.happiness+=4; return 'بدنت قوی‌تر شد و حالت بهتره.'; } },
-      { label:'زندگی لاکچری', apply:(s)=>{ s.money-=150; s.happiness+=10; s.health-=5; return 'تفریح زیاد، پول کم، سلامتی کمتر.'; } },
-      { label:'زندگی ساده و پس‌انداز', apply:(s)=>{ s.money+=100; s.happiness+=1; return 'پول جمع کردی.'; } } ] },
-
-  { minAge:22, maxAge:26, weight:3, title:'🏠 مستقل شدن',
-    text:'وقتشه از خونه پدری جدا شی.',
-    choices:[
-      { label:'خونه اجاره کنم', apply:(s)=>{ s.money-=200; s.happiness+=10; s.health-=2; return 'مستقل شدی. آزادی، ولی هزینه‌ها سنگین.'; } },
-      { label:'با خانواده بمونم', apply:(s)=>{ s.money+=50; s.happiness-=3; return 'پول پس‌انداز کردی ولی استقلال نداری.'; } },
-      { label:'با دوستام شریک بشم', apply:(s)=>{ s.money-=80; s.happiness+=6; return 'با رفیقات خونه گرفتید. کلی خاطره ساختی.'; } } ] },
-
-  { minAge:26, maxAge:30, weight:2, title:'💍 ازدواج',
-    text:'به فکر ازدواج هستی؟',
-    choices:[
-      { label:'آره، می‌خوام', apply:(s)=>{ s.happiness+=20; s.money-=100; return 'عاشق شدی و ازدواج کردی. شریک زندگی خوبی پیدا کردی.'; } },
-      { label:'فعلاً نه', apply:(s)=>{ s.happiness-=3; s.money+=30; return 'تمرکزت روی کار و خودته.'; } } ] },
-
-  { minAge:28, maxAge:40, weight:3, condition:(s)=>s.career>10, title:'📈 ارتقاء شغلی',
-    text:'رئیست ازت خوشش اومده. یه پیشنهاد داره.',
-    choices:[
-      { label:'قبول می‌کنم (مسئولیت بیشتر)', apply:(s)=>{ s.career+=25; s.money+=400; s.happiness-=5; s.health-=5; return 'ارتقا گرفتی. حقوق بیشتر، استرس بیشتر.'; } },
-      { label:'نه، همین خوبه', apply:(s)=>{ s.happiness+=3; return 'تعادل زندگی و کار رو حفظ کردی.'; } } ] },
-
-  { minAge:30, maxAge:40, weight:2, condition:(s)=>s.money>300, title:'🏡 خرید خانه',
-    text:'پول جمع کردی. می‌خوای خونه بخری؟',
-    choices:[
-      { label:'🏠 بخرم', apply:(s)=>{ s.money-=300; s.happiness+=20; return 'صاحب خونه شدی! حس امنیت.'; } },
-      { label:'سرمایه‌گذاری کنم', apply:(s)=>{
-        const ok = Math.random()<0.6;
-        if (ok) { s.money+=100; s.happiness+=5; return 'سرمایه‌گذاری جواب داد. پول بیشتری درآوردی.'; }
-        s.money-=150; s.happiness-=10; return 'ضرر کردی. بازار بی‌رحمه.';
-      } },
-      { label:'پول رو نگه دارم', apply:(s)=>{ s.happiness+=1; return 'پولت رو نگه داشتی.'; } } ] },
-
-  { minAge:32, maxAge:42, weight:2, condition:(s)=>s.happiness>40, title:'👶 بچه‌دار شدن',
-    text:'شریک زندگیت بچه می‌خواد. نظرت چیه؟',
-    choices:[
-      { label:'آره، پدر/مادر شم', apply:(s)=>{ s.happiness+=25; s.money-=200; s.health-=5; return 'بچه‌دار شدی. زندگی‌ات پر از عشق و شیطونی شد.'; } },
-      { label:'نه، فعلاً نه', apply:(s)=>{ s.happiness-=5; s.money+=100; return 'فعلاً به خودتون اهمیت می‌دید.'; } } ] },
-
-  { minAge:35, maxAge:55, weight:2, title:'🏥 چکاپ سلامتی',
-    text:'دکتر می‌گه یه تغییراتی تو بدنت هست.',
-    choices:[
-      { label:'تغییر سبک زندگی', apply:(s)=>{ s.health+=12; s.happiness-=3; s.money-=50; return 'ورزش و تغذیه درست، سلامتی بهتر شد.'; } },
-      { label:'بی‌خیال، ادامه می‌دم', apply:(s)=>{ s.health-=10; s.happiness+=2; return 'فعلاً حال خوبه ولی ریسک داری.'; } } ] },
-
-  { minAge:40, maxAge:55, weight:2, title:'🎢 بحران میانسالی',
-    text:'به گذشته فکر می‌کنی. راضی هستی؟',
-    choices:[
-      { label:'ریسک می‌کنم، شغل رو عوض می‌کنم', apply:(s)=>{
-        const ok = Math.random()<0.5;
-        if (ok) { s.career+=15; s.money+=200; s.happiness+=15; return 'شغل جدید جواب داد! شادتر شدی.'; }
-        s.money-=100; s.happiness-=10; return 'شغل جدید سخت بود. پشیمون شدی.';
-      } },
-      { label:'همین راه رو ادامه می‌دم', apply:(s)=>{ s.happiness+=3; s.career+=5; return 'ثبات رو انتخاب کردی.'; } },
-      { label:'به سفر و تفریح رو میارم', apply:(s)=>{ s.money-=150; s.happiness+=20; return 'چند تا سفر رفتی. خاطرات فراموش‌نشدنی.'; } } ] },
-
-  { minAge:55, maxAge:70, weight:2, title:'🏖️ بازنشستگی',
-    text:'کم‌کم به فکر بازنشستگی هستی.',
-    choices:[
-      { label:'زودتر بازنشسته بشم', apply:(s)=>{ s.career=0; s.happiness+=15; s.health-=2; return 'بازنشسته شدی. آرامش بیشتر، درآمد کمتر.'; } },
-      { label:'چند سال دیگه کار کنم', apply:(s)=>{ s.career+=10; s.money+=300; return 'کار ادامه دادی و پول جمع کردی.'; } } ] },
-
-  { minAge:60, maxAge:90, weight:2, title:'🧓 نوه‌ها',
-    text:'اگه بچه داری، نوه‌دار شدی. اگه نه، با دوستات وقت می‌گذرونی.',
-    choices:[
-      { label:'وقت‌م رو با خانواده بگذرون', apply:(s)=>{ s.happiness+=15; s.health-=2; return 'لحظات شیرینی رو با نوه‌ها/خانواده گذروندی.'; } },
-      { label:'سفر و تجربه‌های جدید', apply:(s)=>{ s.money-=100; s.happiness+=12; return 'دنیا رو گشتی.'; } },
-      { label:'استراحت و آرامش', apply:(s)=>{ s.health+=5; s.happiness+=5; return 'کتاب خوندی، چای نوشیدی، خیالت راحت بود.'; } } ] },
-
-  { minAge:70, maxAge:120, weight:2, title:'💭 روزهای پایانی',
-    text:'به زندگی‌ات فکر می‌کنی. چطور می‌خوای باقی‌ش رو بگذرونی؟',
-    choices:[
-      { label:'با عشق و آرامش', apply:(s)=>{ s.happiness+=10; return 'خاطراتت رو با عزیزانت مرور کردی.'; } },
-      { label:'کارهای ناتموم رو تموم کنم', apply:(s)=>{ s.happiness+=5; s.money+=50; return 'وصیت‌نامه‌ت رو نوشتی و کارها رو مرتب کردی.'; } } ] },
+const JOBS = [
+  { id:'cashier', name:'🧾 صندوق‌دار', payPerClick: 30, reqExp: 0,  rate: 0 },
+  { id:'waiter',  name:'🍽️ گارسون',      payPerClick: 50, reqExp: 0,  rate: 0 },
+  { id:'designer',name:'🎨 طراح گرافیک', payPerClick: 80, reqExp: 30, rate: 0 },
+  { id:'dev',     name:'💻 برنامه‌نویس', payPerClick: 150,reqExp: 80, rate: 0 },
+  { id:'manager', name:'📊 مدیر',         payPerClick: 300,reqExp: 200,rate: 0 },
 ];
 
-function quietYear() {
-  return {
-    title:'🌿 سال آرام',
-    text: pick(['سال آرومی بود. کارها طبق معمول پیش رفت.','اتفاقات خاصی نیفتاد. زندگی روی روال بود.','یه سال معمولی. روزمرگی‌ها گذشت.']),
-    choices:[{ label:'ادامه', apply:()=> 'یه سال دیگه گذشت.' }]
-  };
+const ASSETS = [
+  { id:'room',   name:'🏠 اتاق اجاره‌ای', price: 2000,  incomePerSec: 0.5 },
+  { id:'house',  name:'🏡 خانه',           price: 10000, incomePerSec: 2 },
+  { id:'car',    name:'🚗 ماشین',          price: 15000, incomePerSec: 3 },
+  { id:'villa',  name:'🏰 ویلا',           price: 50000, incomePerSec: 12 },
+  { id:'factory',name:'🏭 کارخانه',        price: 200000,incomePerSec: 60 },
+];
+
+// ---------------- init ----------------
+function boot() {
+  const s = load();
+  if (s) {
+    state = { ...state, ...s };
+    state.stocks = state.stocks || [];
+    state.assets = state.assets || [];
+    state.experience = state.experience || {};
+  }
+  // catch-up for offline time
+  const now = Date.now();
+  const elapsed = Math.max(0, (now - (state.lastTick || now)) / 1000);
+  if (elapsed > 0 && state.bank > 0) {
+    state.bank += state.bank * state.bankRatePerSec * elapsed;
+    state.money += getTotalAssetIncome() * elapsed;
+  }
+  state.lastTick = now;
+  renderAll();
+  startTicker();
 }
 
-function characterForAge(age) {
-  if (age <= 3) return '👶';
-  if (age <= 12) return '🧒';
-  if (age <= 19) return '🧑';
-  if (age <= 59) return '🧑‍💼';
-  return '👴';
+function startTicker() {
+  setInterval(() => {
+    // bank interest
+    state.bank += state.bank * state.bankRatePerSec;
+    // assets income
+    state.money += getTotalAssetIncome();
+    // stock prices
+    state.stocks.forEach(s => {
+      const change = (Math.random() - 0.48) * 0.03;
+      s.trend = change >= 0 ? 1 : -1;
+      s.price = Math.max(10, s.price * (1 + change));
+    });
+    state.lastTick = Date.now();
+    save();
+    renderAll();
+  }, 3000);
 }
 
-// ---------------- State ----------------
-let state = null;
-
-function initState(name) {
-  return { name: name||'بی‌نام', age:0, money:100, health:100, happiness:70, education:0, career:0, alive:true };
+function getTotalAssetIncome() {
+  return state.assets.reduce((sum, a) => sum + (a.incomePerSec || 0), 0);
 }
 
-function showScreen(id) {
-  ['screen-start','screen-game','screen-end'].forEach(s => $(s).classList.toggle('hidden', s !== id));
-}
-
-// ---------------- Render ----------------
+// ---------------- render ----------------
 function renderAll() {
-  $('playerName').textContent = state.name;
-  const income = (state.age >= 18 && state.age <= 65 && state.career > 0) ? Math.round(state.career*8) : 0;
-  $('ageText').textContent = toFa(state.age) + ' ساله' + (income > 0 ? ' • درآمد: ' + toFa(income) + '/سال' : '');
-  $('character').textContent = characterForAge(state.age);
-  renderStats();
+  $('headerMoney').textContent = fmt(state.money);
+  renderJobs();
+  renderBank();
+  renderStocks();
+  renderAssets();
 }
 
-function renderStats() {
-  const el = $('stats');
-  el.innerHTML = '';
-
-  const moneyRow = document.createElement('div');
-  moneyRow.className = 'stat';
-  moneyRow.innerHTML = `
-    <div class="stat-label">💰 پول</div>
-    <div style="flex:1"></div>
-    <div class="stat-value" style="color:${state.money<0?'#f87171':'#4ade80'};font-size:14px">
-      ${state.money < 0 ? '-' : ''}${toFa(Math.abs(Math.round(state.money)))}
-    </div>`;
-  el.appendChild(moneyRow);
-
-  const bars = [
-    { key:'health',    label:'❤️ سلامتی',   cls:'health' },
-    { key:'happiness', label:'😊 شادی',     cls:'happiness' },
-    { key:'education', label:'📚 تحصیلات', cls:'education' },
-    { key:'career',    label:'💼 شغل',      cls:'career' },
-  ];
-  bars.forEach(b => {
-    const row = document.createElement('div');
-    row.className = 'stat';
-    row.innerHTML = `
-      <div class="stat-label">${b.label}</div>
-      <div class="stat-bar"><div class="stat-fill ${b.cls}" style="width:${clamp(state[b.key])}%"></div></div>
-      <div class="stat-value">${toFa(Math.round(state[b.key]))}</div>`;
-    el.appendChild(row);
-  });
-}
-
-function renderEvent(ev) {
-  $('eventTitle').textContent = ev.title;
-  $('eventText').textContent = ev.text;
-  $('result').classList.add('hidden');
-  $('deltas').innerHTML = '';
-  $('continueBtn').classList.add('hidden');
-  $('continueBtn').textContent = 'ادامه →';
-
-  const ch = $('choices');
-  ch.innerHTML = '';
-  ch.classList.remove('hidden');
-
-  ev.choices.forEach(c => {
-    const b = document.createElement('button');
-    b.className = 'choice-btn';
-    b.textContent = c.label;
-    b.onclick = () => selectChoice(c);
-    ch.appendChild(b);
-  });
-
-  const card = $('eventCard');
-  card.style.animation = 'none';
-  void card.offsetHeight;
-  card.style.animation = 'slideIn 0.4s ease';
-}
-
-function selectChoice(choice) {
-  const before = { money:state.money, health:state.health, happiness:state.happiness, education:state.education, career:state.career };
-  const txt = choice.apply(state) || '';
-
-  state.health = clamp(state.health);
-  state.happiness = clamp(state.happiness);
-  state.education = clamp(state.education);
-  state.career = clamp(state.career);
-
-  const deltas = {};
-  STATS.forEach(k => {
-    const d = state[k] - before[k];
-    if (Math.abs(d) >= 1) deltas[k] = Math.round(d);
-  });
-
-  $('choices').classList.add('hidden');
-  $('result').textContent = '📖 ' + txt;
-  $('result').classList.remove('hidden');
-
-  const dl = $('deltas');
-  dl.innerHTML = '';
-  const icons = { money:'💰', health:'❤️', happiness:'😊', education:'📚', career:'💼' };
-  Object.entries(deltas).forEach(([k,v]) => {
-    const el = document.createElement('div');
-    el.className = 'delta ' + (v>0?'pos':'neg');
-    el.textContent = `${icons[k]} ${v>0?'+':''}${toFa(v)}`;
-    dl.appendChild(el);
-  });
-
-  renderStats();
-
-  if (state.health <= 0 || state.age >= 100) state.alive = false;
-  $('continueBtn').textContent = state.alive ? 'ادامه →' : 'پایان زندگی →';
-  $('continueBtn').classList.remove('hidden');
-}
-
-// ---------------- Loop ----------------
-function advanceYear() {
-  state.age++;
-  applyYearlyChanges();
-  if (!state.alive) { endGame(); return; }
-  renderAll();
-  const ev = pickEvent() || quietYear();
-  renderEvent(ev);
-}
-
-function applyYearlyChanges() {
-  if (state.age >= 18 && state.age <= 65 && state.career > 0) {
-    state.money += Math.round(state.career * 8);
-  }
-  if (state.age > 40) state.health -= rand(2) + 1;
-  if (state.age > 60) state.health -= rand(3) + 1;
-  if (state.age > 75) state.health -= rand(4) + 2;
-
-  if (state.happiness > 75) state.happiness -= 1;
-  if (state.happiness < 35) state.happiness += 1;
-
-  if (state.age > 70) {
-    const chance = (state.age - 70) * 1.2;
-    if (Math.random() * 100 < chance) state.alive = false;
+function renderJobs() {
+  const cur = state.currentJob;
+  if (cur) {
+    const job = JOBS.find(j => j.id === cur);
+    $('currentJob').innerHTML = `
+      <div class="job-card" style="background:linear-gradient(135deg,rgba(74,222,128,0.15),rgba(34,197,94,0.15));border-color:rgba(74,222,128,0.3)">
+        <div class="job-title">${job.name}</div>
+        <div class="job-meta">تجربه: ${toFa(state.experience[job.id]||0)} | درآمد هر کلیک: ${fmt(job.payPerClick)} تومان</div>
+        <div class="job-actions">
+          <button class="btn green" onclick="work()">💪 کار کن (+${fmt(job.payPerClick)})</button>
+          <button class="btn ghost" onclick="quitJob()">استعفا</button>
+        </div>
+      </div>`;
+  } else {
+    $('currentJob').innerHTML = `<p class="muted">شغلی انتخاب نکردی. از لیست پایین یکی رو انتخاب کن.</p>`;
   }
 
-  state.health = clamp(state.health);
-  state.happiness = clamp(state.happiness);
-  state.education = clamp(state.education);
-  state.career = clamp(state.career);
-
-  if (state.health <= 0) state.alive = false;
-  if (state.age >= 100) state.alive = false;
+  $('jobsList').innerHTML = JOBS.map(j => {
+    const canTake = (state.experience[j.id]||0) >= j.reqExp;
+    const isCurrent = state.currentJob === j.id;
+    return `
+      <div class="job-card ${!canTake ? 'locked' : ''}">
+        <div class="job-title">${j.name}</div>
+        <div class="job-meta">درآمد هر کلیک: ${fmt(j.payPerClick)} تومان${j.reqExp>0 ? ` | نیاز به ${toFa(j.reqExp)} تجربه` : ''}</div>
+        <div class="job-actions">
+          ${isCurrent
+            ? `<button class="btn ghost small" disabled>شغل فعلی</button>`
+            : canTake
+              ? `<button class="btn small" onclick="takeJob('${j.id}')">انتخاب شغل</button>`
+              : `<button class="btn ghost small" disabled>قفل</button>`}
+        </div>
+      </div>`;
+  }).join('');
 }
 
-function pickEvent() {
-  const el = EVENTS.filter(e =>
-    state.age >= e.minAge && state.age <= (e.maxAge ?? 999) &&
-    (!e.condition || e.condition(state))
-  );
-  if (!el.length) return null;
-  const total = el.reduce((s,e) => s + (e.weight||1), 0);
-  let r = Math.random() * total;
-  for (const e of el) { r -= (e.weight||1); if (r <= 0) return e; }
-  return el[0];
+function renderBank() {
+  $('bankAmount').textContent = fmt(state.bank) + ' تومان';
+  const daily = state.bank * state.bankRatePerSec * 86400;
+  $('bankRate').textContent = `سود روزانه: ${fmt(daily)} تومان (با موجودی فعلی)`;
+  $('walletText').textContent = fmt(state.money);
+  $('bankText').textContent = fmt(state.bank);
+  $('totalText').textContent = fmt(state.money + state.bank + totalAssetValue() + totalStockValue());
 }
 
-function endGame() {
-  showScreen('screen-end');
-  const emoji = state.age >= 90 ? '🕊️' : state.age >= 70 ? '👴' : state.age < 20 ? '💔' : '🏁';
-  $('endEmoji').textContent = emoji;
-  $('endTitle').textContent = state.age >= 100 ? 'صد سال زندگی!' : 'پایان زندگی';
-  $('endSub').textContent = state.age >= 100
-    ? `${state.name} یک قرن زندگی کرد.`
-    : `${state.name} در ${toFa(state.age)} سالگی از دنیا رفت.`;
+function totalAssetValue() { return state.assets.reduce((s,a) => s + (a.price||0), 0); }
+function totalStockValue() { return state.stocks.reduce((s,a) => s + a.price * a.owned, 0); }
 
-  $('summary').innerHTML = `
-    <div class="summary-item"><div class="summary-label">سن نهایی</div><div class="summary-value">${toFa(state.age)} سال</div></div>
-    <div class="summary-item"><div class="summary-label">پول نهایی</div><div class="summary-value" style="color:${state.money<0?'#f87171':'#4ade80'}">${state.money<0?'-':''}${toFa(Math.abs(Math.round(state.money)))}</div></div>
-    <div class="summary-item"><div class="summary-label">تحصیلات</div><div class="summary-value">${toFa(Math.round(state.education))}/۱۰۰</div></div>
-    <div class="summary-item"><div class="summary-label">شغل</div><div class="summary-value">${toFa(Math.round(state.career))}/۱۰۰</div></div>
-    <div class="summary-item"><div class="summary-label">سلامتی</div><div class="summary-value">${toFa(Math.round(state.health))}</div></div>
-    <div class="summary-item"><div class="summary-label">شادی</div><div class="summary-value">${toFa(Math.round(state.happiness))}</div></div>`;
+function renderStocks() {
+  $('stocksList').innerHTML = state.stocks.map(s => {
+    const cls = s.trend > 0 ? 'up' : 'down';
+    const arrow = s.trend > 0 ? '▲' : '▼';
+    return `
+      <div class="stock-item">
+        <div class="stock-header">
+          <span class="stock-name">${s.name}</span>
+          <span class="stock-price ${cls}">${arrow} ${fmt(s.price)}</span>
+        </div>
+        <div class="stock-owned">تعداد سهام: ${toFa(s.owned)} | ارزش: ${fmt(s.price * s.owned)}</div>
+        <div class="job-actions" style="display:flex;gap:8px">
+          <button class="btn green small" onclick="buyStock('${s.id}',1)">خرید ۱</button>
+          <button class="btn green small" onclick="buyStock('${s.id}',10)">خرید ۱۰</button>
+          <button class="btn red small" onclick="sellStock('${s.id}',1)">فروش ۱</button>
+          <button class="btn red small" onclick="sellStock('${s.id}',${s.owned})">فروش همه</button>
+        </div>
+      </div>`;
+  }).join('');
 }
 
-// ---------------- Events ----------------
-$('startBtn').onclick = () => {
-  state = initState($('nameInput').value.trim());
-  showScreen('screen-game');
-  renderAll();
-  renderEvent(EVENTS[0]);
+function renderAssets() {
+  $('assetsList').innerHTML = ASSETS.map(a => {
+    const owned = state.assets.find(x => x.id === a.id);
+    return `
+      <div class="asset-item">
+        <div class="asset-info">
+          <div class="asset-name">${a.name}</div>
+          <div class="asset-meta">قیمت: ${fmt(a.price)} | درآمد: ${fmt(a.incomePerSec)} تومان در ثانیه</div>
+          ${owned ? `<div class="asset-meta" style="color:var(--green)">✓ خریداری شده</div>` : ''}
+        </div>
+        ${owned
+          ? `<button class="btn red small" onclick="sellAsset('${a.id}')">فروش</button>`
+          : `<button class="btn gold small" onclick="buyAsset('${a.id}')">خرید</button>`}
+      </div>`;
+  }).join('');
+}
+
+// ---------------- actions ----------------
+window.work = function() {
+  if (!state.currentJob) return;
+  const job = JOBS.find(j => j.id === state.currentJob);
+  state.money += job.payPerClick;
+  state.experience[job.id] = (state.experience[job.id] || 0) + 1;
+  toast(`+${fmt(job.payPerClick)} تومان 💰`);
+  save(); renderAll();
 };
 
-$('continueBtn').onclick = () => {
-  if (!state.alive) { endGame(); return; }
-  advanceYear();
+window.takeJob = function(id) {
+  state.currentJob = id;
+  toast('شغل انتخاب شد: ' + JOBS.find(j=>j.id===id).name);
+  save(); renderAll();
 };
 
-$('restartBtn').onclick = () => {
-  showScreen('screen-start');
-  $('nameInput').value = '';
-  state = null;
+window.quitJob = function() {
+  state.currentJob = null;
+  toast('استعفا دادی.');
+  save(); renderAll();
 };
 
-$('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('startBtn').click(); });
+window.deposit = function() {
+  const v = +$('bankInput').value;
+  if (!v || v <= 0) return toast('مبلغ معتبر بزن');
+  if (v > state.money) return toast('پول کافی نداری');
+  state.money -= v; state.bank += v;
+  $('bankInput').value = '';
+  toast(`واریز شد: ${fmt(v)}`);
+  save(); renderAll();
+};
+
+window.withdraw = function() {
+  const v = +$('bankInput').value;
+  if (!v || v <= 0) return toast('مبلغ معتبر بزن');
+  if (v > state.bank) return toast('موجودی بانک کافی نیست');
+  state.bank -= v; state.money += v;
+  $('bankInput').value = '';
+  toast(`برداشت شد: ${fmt(v)}`);
+  save(); renderAll();
+};
+
+window.buyStock = function(id, qty) {
+  const s = state.stocks.find(x => x.id === id);
+  if (!s) return;
+  const cost = s.price * qty;
+  if (cost > state.money) return toast('پول کافی نداری');
+  state.money -= cost; s.owned += qty;
+  toast(`${qty} سهم ${s.name} خریدی`);
+  save(); renderAll();
+};
+
+window.sellStock = function(id, qty) {
+  const s = state.stocks.find(x => x.id === id);
+  if (!s || s.owned < qty || qty <= 0) return toast('تعداد معتبر نیست');
+  s.owned -= qty; state.money += s.price * qty;
+  toast(`${qty} سهم ${s.name} فروختی`);
+  save(); renderAll();
+};
+
+window.buyAsset = function(id) {
+  const a = ASSETS.find(x => x.id === id);
+  if (!a) return;
+  if (a.price > state.money) return toast('پول کافی نداری');
+  if (state.assets.find(x => x.id === id)) return toast('قبلاً خریدی');
+  state.money -= a.price;
+  state.assets.push({ id, name:a.name, price:a.price, incomePerSec:a.incomePerSec });
+  toast(`${a.name} خریدی! درآمد غیرفعال فعال شد`);
+  save(); renderAll();
+};
+
+window.sellAsset = function(id) {
+  const idx = state.assets.findIndex(x => x.id === id);
+  if (idx < 0) return;
+  const a = state.assets[idx];
+  state.money += a.price * 0.8; // 20% کارمزد
+  state.assets.splice(idx, 1);
+  toast(`${a.name} فروختی (۲۰٪ کارمزد)`);
+  save(); renderAll();
+};
+
+// ---------------- tabs ----------------
+document.querySelectorAll('.tab').forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    $('tab-' + t.dataset.tab).classList.add('active');
+  };
+});
+
+// ---------------- toast ----------------
+let toastTimer;
+function toast(msg) {
+  const old = document.querySelector('.toast');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.remove(), 1800);
+}
+
+// ---------------- bank buttons binding ----------------
+document.addEventListener('DOMContentLoaded', () => {
+  $('depositBtn').onclick = deposit;
+  $('withdrawBtn').onclick = withdraw;
+  boot();
+});
 </script>
 </body>
 </html>
